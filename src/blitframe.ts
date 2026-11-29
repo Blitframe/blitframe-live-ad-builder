@@ -1,10 +1,12 @@
 // A small Blitframe API client: just the calls this example makes, typed, with one error type.
 // API reference: https://codeartworks.com/reference/blitframe
 
+import { createHash } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";
-import { join, relative, sep } from "node:path";
+import { basename, join, relative, sep } from "node:path";
 
 export const DEFAULT_API = "https://blitframe.codeartworks.com/v1";
+const MAX_INLINE_BYTES = 1024 * 1024;
 
 export type Replacement =
   | { layer: string; text: string }
@@ -60,10 +62,15 @@ export class Blitframe {
   // Finds the project by name, or creates it, then makes its head match the folder. Sending the same files again makes no new
   // version, so restarting the server reuses the template it pushed the first time.
   async pushTemplate(projectName: string, folder: string): Promise<Version> {
-    const { items } = await this.request<{ items: { id: string; name: string }[] }>(
-      "GET", `/projects?q=${encodeURIComponent(projectName)}`);
+    type Project = { id: string; name: string; headVersionId: string | null };
+    const { items } = await this.request<{ items: Project[] }>("GET", `/projects?q=${encodeURIComponent(projectName)}`);
     const project = items.find((p) => p.name === projectName)
-      ?? await this.request<{ id: string }>("POST", "/projects", { name: projectName });
+      ?? await this.request<Project>("POST", "/projects", { name: projectName });
+
+    const head = project.headVersionId
+      ? await this.request<{ files: { path: string; sha256: string }[] }>("GET", `/versions/${project.headVersionId}`)
+      : { files: [] };
+    const headShas = new Map(head.files.map((f) => [f.path, f.sha256]));
 
     const files = [];
     for (const entry of await readdir(folder, { recursive: true, withFileTypes: true })) {
@@ -71,9 +78,11 @@ export class Blitframe {
       const fullPath = join(entry.parentPath, entry.name);
       const path = relative(folder, fullPath).split(sep).join("/");
       const bytes = await readFile(fullPath);
-      files.push(path.endsWith(".json")
-        ? { path, content: bytes.toString("utf8") }
-        : { path, contentBase64: bytes.toString("base64") });
+      if (path.endsWith(".json")) files.push({ path, content: bytes.toString("utf8") });
+      else if (bytes.length <= MAX_INLINE_BYTES) files.push({ path, contentBase64: bytes.toString("base64") });
+      else if (headShas.get(path) !== createHash("sha256").update(bytes).digest("hex")) {
+        files.push({ path, uploadId: await this.upload(basename(path), new Uint8Array(bytes)) });
+      }
     }
 
     const version = await this.request<Version>("POST", `/projects/${project.id}/versions`, { files, message: "Template" });
