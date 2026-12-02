@@ -21,7 +21,7 @@ The page never sees your API key. A tiny Node server keeps it and calls Blitfram
 - Reading a template's layers, and filling the form with their text.
 - Picking a picture with replacements that point layers at other files already in the version, so nothing is uploaded.
 - [Uploading](https://codeartworks.com/docs/blitframe/uploads) an image from the browser through the server, once for each layer it fills.
-- A render with text and image [replacements](https://codeartworks.com/docs/blitframe/editing#in-a-render), in the `hls` format.
+- A render with text and image [replacements](https://codeartworks.com/docs/blitframe/renders#render-with-replacements), in the `hls` format.
 - [Live HLS](https://codeartworks.com/docs/blitframe/renders#live-hls): playing the stream with [hls.js](https://github.com/video-dev/hls.js) as soon as its first seconds are ready, then offering the MP4.
 
 ## Run it
