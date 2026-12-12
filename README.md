@@ -96,7 +96,7 @@ ads/tour/
 
 The server reads `ad.json` on every request, so a new field or choice shows when you reload the page; a changed `template/` shows after a restart. To make another layer editable, give it a unique name in `data.json` and add it to `fields`. To add a choice, add a file the size of the picture's original to the template and list it.
 
-The ads come from Code Artworks' design library. Their other choices were made from each template's own pictures, with the same framing and light, so every choice keeps the ad's layout. Uploaded images are fitted into the layer's space the same way.
+The ads come from Blitframe's design library. Their other choices were made from each template's own pictures, with the same framing and light, so every choice keeps the ad's layout. Uploaded images are fitted into the layer's space the same way.
 
 ## Before you put it online
 
@@ -126,4 +126,4 @@ npm run check   # type-check
 
 ## License
 
-[MIT](LICENSE). The templates, pictures and samples are Code Artworks' own, and you may use them with the code. hls.js is under the Apache 2.0 license.
+[MIT](LICENSE). The templates, pictures and samples are Blitframe's own, and you may use them with the code. hls.js is under the Apache 2.0 license.
