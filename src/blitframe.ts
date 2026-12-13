@@ -1,5 +1,5 @@
 // A small Blitframe API client: just the calls this example makes, typed, with one error type.
-// API reference: https://codeartworks.com/reference/blitframe
+// API reference: https://blitframe.com/reference
 
 import { createHash } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";

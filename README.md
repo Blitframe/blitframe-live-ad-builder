@@ -2,7 +2,7 @@
 
 ![Four ads from the builder: a tour teaser, a flight deal, a dog-friendly beer fest and a pet perks club](docs/ads.webp)
 
-Pick an ad, choose its pictures or upload your own, write the copy, press **Render**, and watch it play while [Blitframe](https://codeartworks.com/docs/blitframe) is still rendering it. The page times every render, from the moment you press the button to the first frame and to the finished MP4. When a render finishes, download the MP4 or replay it from the session strip.
+Pick an ad, choose its pictures or upload your own, write the copy, press **Render**, and watch it play while [Blitframe](https://blitframe.com/docs) is still rendering it. The page times every render, from the moment you press the button to the first frame and to the finished MP4. When a render finishes, download the MP4 or replay it from the session strip.
 
 | Ad | Pictures to pick or upload | Text |
 |---|---|---|
@@ -20,9 +20,9 @@ The page never sees your API key. A tiny Node server keeps it and calls Blitfram
 - Pushing each ad's template folder to its own project the first time the ad is opened.
 - Reading a template's layers, and filling the form with their text.
 - Picking a picture with replacements that point layers at other files already in the version, so nothing is uploaded.
-- [Uploading](https://codeartworks.com/docs/blitframe/uploads) an image from the browser through the server, once for each layer it fills.
-- A render with text and image [replacements](https://codeartworks.com/docs/blitframe/renders#render-with-replacements), in the `hls` format.
-- [Live HLS](https://codeartworks.com/docs/blitframe/renders#live-hls): playing the stream with [hls.js](https://github.com/video-dev/hls.js) as soon as its first seconds are ready, then offering the MP4.
+- [Uploading](https://blitframe.com/docs/uploads) an image from the browser through the server, once for each layer it fills.
+- A render with text and image [replacements](https://blitframe.com/docs/renders#render-with-replacements), in the `hls` format.
+- [Live HLS](https://blitframe.com/docs/renders#live-hls): playing the stream with [hls.js](https://github.com/video-dev/hls.js) as soon as its first seconds are ready, then offering the MP4.
 
 ## Run it
 
@@ -122,7 +122,7 @@ npm run check   # type-check
 | No render seconds left | See **Console → Settings → Plan & billing**. |
 | The image is refused | Use a PNG, JPEG or WebP up to 10 MB. |
 
-[Errors](https://codeartworks.com/docs/blitframe/errors) lists every error code.
+[Errors](https://blitframe.com/docs/errors) lists every error code.
 
 ## License
 
