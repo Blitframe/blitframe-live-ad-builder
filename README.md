@@ -41,7 +41,7 @@ You need [Node.js](https://nodejs.org) 22.18 or later and a Blitframe API key. T
    ```
 
 3. Paste your API key when the app asks for it. You create one in **Console → API keys** at
-   [app.codeartworks.com/blitframe/api-keys](https://app.codeartworks.com/blitframe/api-keys). The app's own server checks the key
+   [app.blitframe.com/blitframe/api-keys](https://app.blitframe.com/blitframe/api-keys). The app's own server checks the key
    with Blitframe and saves it to `.env`, which git ignores, so the next start connects by itself. You can also put it in `.env`
    yourself, as `.env.example` shows, and **Key** in the header changes it later.
 
