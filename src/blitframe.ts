@@ -107,8 +107,17 @@ export class Blitframe {
     const put = await fetch(upload.url, { method: "PUT", body: bytes });
     if (!put.ok) throw new Error(`Uploading ${fileName} failed: ${put.status}`);
 
-    const done = await this.request<{ status: string; error: { message: string } | null }>(
-      "POST", `/uploads/${upload.id}/complete`, {}, { Prefer: "wait=30" });
+    type Upload = { status: string; error: { message: string } | null };
+    const path = `/uploads/${upload.id}`;
+    const wait = { Prefer: "wait=30" };
+    let done = await this.request<Upload>("POST", `${path}/complete`, {}, wait);
+    // A large file may need several 30-second waits. Complete it only once.
+    for (let attempt = 1; done.status === "processing" && attempt < 10; attempt++) {
+      done = await this.request<Upload>("GET", path, undefined, wait);
+    }
+    if (done.status === "processing") {
+      throw new BlitframeError(504, "upload_timeout", `Blitframe is still checking ${fileName}. Try again later.`);
+    }
     if (done.status !== "ready") throw new BlitframeError(422, "upload_refused", done.error?.message ?? `The image was ${done.status}.`);
     return upload.id;
   }
