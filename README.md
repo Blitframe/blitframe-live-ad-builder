@@ -1,5 +1,7 @@
 # Live ad builder with Blitframe
 
+[Blitframe](https://blitframe.com) is a cloud API and rendering engine that turns After Effects motion graphics into MP4, HLS, image frames and HTML5 ads. This is one of its open-source example apps.
+
 ![Four ads from the builder: a tour teaser, a flight deal, a dog-friendly beer fest and a pet perks club](docs/ads.webp)
 
 Pick an ad, choose its pictures or upload your own, write the copy, press **Render**, and watch it play while [Blitframe](https://blitframe.com/docs) is still rendering it. The page times every render, from the moment you press the button to the first frame and to the finished MP4. When a render finishes, download the MP4 or replay it from the session strip.
